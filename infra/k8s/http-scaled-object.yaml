@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: flamboyant-leakey-86ba61e3b7-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-681ef2-coll-559b6d718d204492b3c8008a20831d8d/ # e.g. /infallible-naveen-... flamboyant-leakey-86ba61e3b7/
+  scaleTargetRef:
+    name: flamboyant-leakey-86ba61e3b7-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: flamboyant-leakey-86ba61e3b7-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
